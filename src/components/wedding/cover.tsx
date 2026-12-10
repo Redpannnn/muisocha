@@ -59,7 +59,7 @@ export function Cover({ mode = "cover", onOpen }: CoverProps) {
 
       {/* Judul — hanya di sampul (mode cover), section pembuka polos */}
       {!isOpening ? (
-        <header className="relative z-30 px-6 pt-12 text-center sm:pt-14">
+        <header className="relative z-30 my-auto px-6 pt-8 text-center">
           <p className="anim-fade-down text-[11px] font-medium tracking-[0.42em] uppercase text-white/90 sm:text-sm [animation-delay:100ms]">
             The Wedding Of
           </p>
