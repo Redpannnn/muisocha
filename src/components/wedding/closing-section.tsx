@@ -5,9 +5,8 @@ import Image from "next/image";
 /**
  * Section 7 — Penutup (Closing).
  *
- * Latar: SAMA PERSIS dengan section 2/4 (wallpaper foto mempelai
- * full-bleed + overlay). Ukuran page juga sama: min-h-dvh, flex center,
- * tanpa py-16 vertikal.
+ * Latar: navy solid (#0A183F) + cahaya radial, gradien atas/bawah,
+ * serta cover putih opacity 65%.
  *
  * Isi: ucapan terima kasih + "Kami yang berbahagia". Di bawah sendiri:
  * "Celebrate with MemoraA" + 3 ikon sosial media (WhatsApp, Instagram,
@@ -41,26 +40,14 @@ export function ClosingSection() {
     <section
       id="closing"
       aria-label="Penutup undangan pernikahan"
-      className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-5 text-white sm:px-6"
+      className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#0A183F] px-5 text-white sm:px-6"
     >
-      {/* === Latar (SAMA dengan section 2: wallpaper mempelai) === */}
-      <div aria-hidden className="absolute inset-0 z-0">
-        <Image
-          src="/images/wp_new.jpeg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[center_38%]"
-        />
-      </div>
-      {/* Overlay tipis agar teks kontras di atas foto */}
-      <div aria-hidden className="absolute inset-0 z-10 bg-[#0A183F]/15" />
       {/* Cahaya lembut di tengah */}
       <div
         aria-hidden
         className="pointer-events-none absolute top-[44%] left-1/2 z-[2] h-[52vh] w-[88vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(78,124,236,0.28),rgba(78,124,236,0)_75%)]"
       />
-      {/* Gradien brush di batas atas — menyatu dengan section 7 */}
+      {/* Gradien brush di batas atas — menyatu dengan section sebelumnya */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-[40vh] bg-[linear-gradient(180deg,#0A183F_0%,rgba(10,24,63,0.9)_20%,rgba(10,24,63,0.55)_45%,rgba(10,24,63,0.2)_72%,rgba(10,24,63,0)_100%)]"
