@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 
 type CoverProps = {
@@ -10,18 +9,6 @@ type CoverProps = {
   onOpen?: () => void;
 };
 
-/**
- * Sampul undangan: judul di tengah atas, foto mempelai setengah keluar
- * frame di kiri & kanan, lalu gradasi biru di bawah.
- *
- * Mode "cover" menampilkan teks undangan tamu + tombol "Buka Undangan",
- * sedangkan mode "opening" menampilkan ayat QS. Ar-Rum: 21 sebagai
- * pembuka isi undangan (muncul setelah tombol ditekan).
- *
- * Nama tamu diambil otomatis dari query param `?to=CODE` (code tamu
- * dari halaman /manage). Jika code cocok, nama tamu ditampilkan.
- * Jika tidak ada/tdk cocok, fallback "Tamu Undangan".
- */
 export function Cover({ mode = "cover", onOpen }: CoverProps) {
   const isOpening = mode === "opening";
   const [guestName, setGuestName] = useState<string | null>(null);
@@ -56,36 +43,15 @@ export function Cover({ mode = "cover", onOpen }: CoverProps) {
           ? "Pembuka undangan pernikahan Muis dan Ocha"
           : "Sampul undangan pernikahan Muis dan Ocha"
       }
-      className="relative flex min-h-dvh flex-col overflow-hidden text-white"
+      className="relative flex min-h-dvh flex-col overflow-hidden bg-[#0A183F] text-white"
     >
-      {/* Wallpaper mempelai (section 1 & section 2 memakai wallpaper yang sama) */}
-      <div
-        aria-hidden
-        className="anim-fade-in absolute inset-0 z-0 [animation-delay:150ms]"
-      >
-        <Image
-          src="/images/wp_new.jpeg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_38%]"
-        />
-      </div>
-
-      {/* Overlay tipis agar teks kontras di atas foto */}
-      <div
-        aria-hidden
-        className="absolute inset-0 z-10 bg-[#0A183F]/15"
-      />
-
       {/* Gradasi gelap di bagian atas untuk judul */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[30vh] bg-[linear-gradient(180deg,rgba(10,24,63,0.62)_0%,rgba(10,24,63,0.3)_55%,rgba(10,24,63,0)_100%)]"
       />
 
-      {/* Gradasi biru di bawah foto, menyatu dengan bagian bawah */}
+      {/* Gradasi biru di bawah, menyatu dengan bagian bawah */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[46vh] bg-[linear-gradient(180deg,rgba(10,24,63,0)_0%,rgba(13,30,80,0.5)_40%,rgba(10,24,63,0.94)_75%,#0A183F_100%)]"
