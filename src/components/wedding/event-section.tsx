@@ -3,15 +3,7 @@
 /**
  * Section 4 — Jadwal Acara (Akad & Resepsi).
  *
- * Latar: navy solid (#0A183F) + overlay putih samar 20% dan gradasi atas/bawah.
- *
- * Konten:
- *  - Cover card putih opacity 20% (samar) memenuhi hampir seluruh halaman.
- *  - Di atasnya, cover card putih solid berbentuk CAPSULE (pill) dengan
- *    garis tengah sebagai pembatas:
- *      • Bagian atas → Akad (15 Maret 2027 · 08.00 - selesai)
- *      • Bagian bawah → Resepsi (16 Maret 2027 · 08.00 - 12.00)
- *  - Alamat acara sama untuk kedua acara (tanpa tombol lokasi).
+ * Latar: gradasi biru tua (selaras dengan Cover & CoupleSection).
  */
 
 export function EventSection() {
@@ -21,27 +13,35 @@ export function EventSection() {
       aria-label="Jadwal acara Akad dan Resepsi"
       className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-[#0A183F] px-5 text-white sm:px-6"
     >
+      {/* === Latar Gradasi Biru === */}
+      {/* Gradasi biru dasar */}
+      <div
+        aria-hidden
+        className="absolute inset-0 z-0 bg-[linear-gradient(180deg,#0A183F_0%,#1E3B8C_38%,#132B66_70%,#0A183F_100%)]"
+      />
+
+      {/* Cahaya lembut di tengah */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-1/2 z-[1] h-[52vh] w-[88vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(78,124,236,0.28),rgba(78,124,236,0)_75%)]"
+      />
+
       {/* Gradien brush di batas atas — menyatu dengan dasar gelap section 3 */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-[3] h-[40vh] bg-[linear-gradient(180deg,#0A183F_0%,rgba(10,24,63,0.9)_20%,rgba(10,24,63,0.55)_45%,rgba(10,24,63,0.2)_72%,rgba(10,24,63,0)_100%)]"
-      />
-      {/* Fade bawah */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-[20vh] bg-[linear-gradient(180deg,rgba(10,24,63,0)_0%,rgba(10,24,63,0.85)_100%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-[30vh] bg-[linear-gradient(180deg,#0A183F_0%,rgba(10,24,63,0.65)_45%,rgba(10,24,63,0)_100%)]"
       />
 
-      {/* === Cover card putih opacity 20% (samar) — memenuhi full page, tanpa blur === */}
+      {/* Fade bawah — menyatu dengan section berikutnya */}
       <div
         aria-hidden
-        className="absolute inset-0 z-[4] bg-white/20"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[25vh] bg-[linear-gradient(180deg,rgba(10,24,63,0)_0%,#0A183F_100%)]"
       />
 
       {/* === Konten === */}
       <div className="relative z-10 w-full max-w-md">
-        {/* Cover card putih berbentuk capsule — lapisan depan, opacity 90% */}
-        <div className="relative mx-auto w-full max-w-[290px] rounded-full bg-white/90 px-7 py-14 text-center shadow-[0_24px_60px_-15px_rgba(8,18,48,0.65)] sm:max-w-[300px] sm:py-16">
+        {/* Cover card putih berbentuk capsule — lapisan depan, opacity 92% */}
+        <div className="relative mx-auto w-full max-w-[290px] rounded-full bg-white/92 px-7 py-14 text-center shadow-[0_24px_60px_-15px_rgba(8,18,48,0.65)] sm:max-w-[300px] sm:py-16">
           {/* === Bagian atas: Akad === */}
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#3a4a78]">
