@@ -43,21 +43,23 @@ export function Cover({ mode = "cover", onOpen }: CoverProps) {
           ? "Pembuka undangan pernikahan Muis dan Ocha"
           : "Sampul undangan pernikahan Muis dan Ocha"
       }
-      className="relative flex min-h-dvh flex-col overflow-hidden bg-[#0A183F] text-white"
+      className={`relative flex flex-col overflow-hidden bg-[#0A183F] text-white ${
+        isOpening ? "min-h-[55vh] justify-center" : "min-h-dvh"
+      }`}
     >
-      {/* Gradasi gelap di bagian atas untuk judul */}
+      {/* Gradasi gelap di bagian atas */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[30vh] bg-[linear-gradient(180deg,rgba(10,24,63,0.62)_0%,rgba(10,24,63,0.3)_55%,rgba(10,24,63,0)_100%)]"
       />
 
-      {/* Gradasi biru di bawah, menyatu dengan bagian bawah */}
+      {/* Gradasi biru di bawah, menyatu dengan section berikutnya */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[46vh] bg-[linear-gradient(180deg,rgba(10,24,63,0)_0%,rgba(13,30,80,0.5)_40%,rgba(10,24,63,0.94)_75%,#0A183F_100%)]"
       />
 
-      {/* Judul — hanya di sampul (mode cover), section pembuka polos */}
+      {/* Judul — hanya di Slide 1 (mode cover) */}
       {!isOpening ? (
         <header className="relative z-30 px-6 pt-[45vh] text-center">
           <p className="anim-fade-down text-[11px] font-medium tracking-[0.42em] uppercase text-white/90 sm:text-sm [animation-delay:100ms]">
@@ -73,28 +75,28 @@ export function Cover({ mode = "cover", onOpen }: CoverProps) {
       ) : null}
 
       {isOpening ? (
-        /* Ayat pembuka (QS. Ar-Rum: 21) */
-        <div className="anim-fade-up relative z-30 mt-auto px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] text-center [animation-delay:850ms] sm:px-6">
+        /* Slide 2: Ayat pembuka (QS. Ar-Rum: 21) tepat di tengah */
+        <div className="anim-fade-up relative z-30 my-auto px-6 py-16 text-center [animation-delay:850ms]">
           <p
             dir="rtl"
             lang="ar"
-            className="font-arabic text-xs leading-[2.1] text-white sm:text-2xl sm:leading-[1.95]"
+            className="font-arabic text-base leading-[2.2] text-white sm:text-2xl sm:leading-[1.95]"
           >
             وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
           </p>
-          <p className="mx-auto mt-4 max-w-xl text-[11px] font-light leading-relaxed text-white/85 sm:text-sm">
+          <p className="mx-auto mt-5 max-w-xl text-xs font-light leading-relaxed text-white/85 sm:text-sm">
             &ldquo;Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia
             menciptakan pasangan-pasangan untukmu dari jenismu sendiri agar
             kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa
             cinta dan kasih sayang. Sesungguhnya pada yang demikian itu
             benar-benar terdapat tanda-tanda bagi kaum yang berpikir.&rdquo;
           </p>
-          <p className="anim-fade-up mt-4 text-[11px] font-medium tracking-[0.3em] uppercase text-white/90 [animation-delay:1100ms] sm:text-xs">
+          <p className="anim-fade-up mt-5 text-[11px] font-medium tracking-[0.3em] uppercase text-white/90 [animation-delay:1100ms] sm:text-xs">
             (QS. Ar-Rum: 21)
           </p>
         </div>
       ) : (
-        /* Undangan tamu + tombol */
+        /* Slide 1: Undangan tamu + tombol */
         <div className="anim-fade-up relative z-30 mt-auto px-6 text-center [animation-delay:850ms]">
           <p className="text-sm font-light text-white/85">Kepada Yth;</p>
           <p className="mt-0.5 text-sm font-light text-white/85">
