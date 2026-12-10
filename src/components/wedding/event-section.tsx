@@ -69,4 +69,31 @@ export function EventSection() {
             className="relative my-8 flex items-center justify-center"
           >
             <div className="h-px w-3/4 bg-[linear-gradient(90deg,transparent,rgba(19,43,102,0.4),transparent)]" />
-            <span className="absolute h-1.5 w-1.5 rotate-45 bg
+            <span className="absolute h-1.5 w-1.5 rotate-45 bg-[#132B66]/55" />
+          </div>
+
+          {/* === Bagian bawah: Resepsi === */}
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[#3a4a78]">
+              Acara
+            </p>
+            <h3 className="mt-1 font-script text-4xl leading-tight text-[#132B66] sm:text-[2.75rem]">
+              Resepsi
+            </h3>
+            <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#3a4a78]">
+              16 Maret 2027
+            </p>
+            <p className="mt-1.5 text-sm font-semibold text-[#1c2a52]">
+              08.00 &ndash; 12.00
+            </p>
+            <p className="mt-2 text-[11px] font-medium leading-relaxed text-[#3a4a78]">
+              Desa Sungai Toman RT 001 RW 003,
+              <br />
+              Kec. Salatiga, Dusun Taman Sari
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
